@@ -1,0 +1,61 @@
+# Lodgekeeper
+
+## Founders
+- @comfort_47732
+- @abigail_13120
+
+## Elevator pitch
+LodgeKeeper is a rent operations assistant that helps property agents build a trusted rent ledger by forwarding payment proofs into WhatsApp. It turns payment alerts into verified records, digital receipts, and searchable payment history.
+
+## Problem
+Property agents spend hours matching unlabelled bank transfers to tenants, resolving payment disputes, issuing receipts, and searching through fragmented records across WhatsApp chats, bank alerts, notebooks, and Excel. Third-party payments and delayed confirmations make maintaining a trusted rent h
+
+## Target audience
+Independent property agents and small property managers in Lagos managing 6–50 rental units. They rely on bank transfers and WhatsApp for daily operations but lack a simple way to maintain accurate payment records and handle disputes efficiently.
+
+## Category
+Productivity / Automation
+
+## Core features
+- WhatsApp Payment Verification Bot & Rent Ledger
+- Assisted Payment Matching
+- Digital Receipt Generation
+- Automated Rent Reminders
+- Searchable Payment History
+
+## Secondary features
+- Landlord Payment Summaries
+- CSV Tenant Import
+- Partial Payment & Payment Plan Tracker
+- Payment Dispute Flagging & History
+
+## Primary user journey
+An agent uploads their existing tenant list or Excel ledger, or adds tenants directly through the LodgeKeeper WhatsApp bot to create their directory. As rent due dates approach, LodgeKeeper automatically triggers WhatsApp reminders to tenants. After a tenant pays into the agent's existing bank account and shares a payment alert or proof, the agent simply forwards that bank notification text or transfer screenshot directly into the LodgeKeeper WhatsApp chat thread. The transaction is stored in a searchable rent history that agents can reference later for disputes, landlord reporting, or receipt requests. The bot instantly extracts the transaction variables, prompts the agent to confirm or re-assign the ledger link via quick-reply text options, updates the digital record, and immediately delivers a branded PDF receipt inside the thread that the agent can forward to the tenant instantly.
+
+## Deliverables
+- WhatsApp Business bot for property agents to forward payment alerts and transaction screenshots.
+- Backend payment processing engine that extracts payment details, matches transactions to tenants, and updates rent recor
+- Digital receipt generation system that creates branded PDF receipts directly inside WhatsApp.
+- Centralized rent ledger database storing tenant profiles, payment history, and transaction records.
+- Automated WhatsApp rent reminder system for upcoming and overdue payments.
+- Lightweight admin dashboard/API for managing agent accounts, tenant data, and large record imports.
+
+## Competitors
+- **Excel / Google Sheets** (global)
+- **OurProperty NG** (local)
+- **Manual WhatsApp + Bank SMS workflow** (local)
+- **Buildium** (global)
+
+## Competitive edge
+LodgeKeeper focuses on the operational gap between receiving rent and maintaining a trusted payment history.
+
+Unlike traditional property management systems that require agents to adopt complex workflows, switch payment providers, or introduce new tenant apps, LodgeKeeper works around the tools agents already use: bank transfers and WhatsApp.
+
+Agents simply forward payment proofs into WhatsApp. LodgeKeeper converts those conversations into verified rent records, generates receipts, updates payment history, and supports future rent reminders.
+
+The product does not attempt to replace property management software. Instead, it solves a specific daily problem: helping agents reduce payment reconciliation work, prevent disputes, and maintain reliable records with minimal workflow disruption.
+
+## Design inspiration
+- WhatsApp
+- Kuda
+- Opay

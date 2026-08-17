@@ -1,0 +1,90 @@
+The root cause is now confirmed:
+
+The published deployment has QA_DEMO_ACCESS_TOKEN available server-side, but the automated browser checker does not supply it as an Authorization: Bearer header.
+
+Do NOT continue requiring a Bearer header for the browser QA flow.
+
+Implement a browser-compatible QA authentication flow using the existing QA_DEMO_ACCESS_TOKEN as the server-side credential.
+
+Requirements:
+
+1. Keep the existing WhatsApp authentication completely unchanged for normal users.
+
+2. On the published application's /login page, add a clearly labeled:
+   "QA Demo Access"
+   option for the testing environment.
+
+3. The QA Demo Access flow must provide a simple form where the browser can enter the QA access credential.
+
+4. The credential entered by the browser must be submitted to the SERVER over HTTPS.
+
+5. The server must compare the submitted credential against the server-side QA_DEMO_ACCESS_TOKEN environment secret.
+
+6. NEVER expose QA_DEMO_ACCESS_TOKEN to frontend JavaScript, HTML, page source, logs, or client-side configuration.
+
+7. If the credential is valid, create a normal authenticated Test Manager QA session using a secure HttpOnly session cookie.
+
+8. After successful authentication, redirect the browser to:
+   /dashboard
+
+9. The authenticated QA session must allow access to:
+   /dashboard
+   /tenants
+   /payments
+   /qa-demo
+
+10. The session must survive a normal page refresh.
+
+11. The QA session must load the deterministic Test Manager fixture:
+    - User: Test Manager
+    - Tenant: Jane Doe
+    - Property/Unit: Lodge A1
+    - Outstanding balance: ₦500,000
+    - Ledger payments: 0 before the payment scenario
+
+12. Do NOT make /dashboard publicly accessible without authentication.
+
+13. Do NOT remove WhatsApp authentication.
+
+14. Do NOT rely on a custom Authorization: Bearer header for browser QA authentication.
+
+15. Do NOT put the token in a URL query parameter.
+
+16. Do NOT store the token in localStorage.
+
+17. Use an HttpOnly, Secure, SameSite-appropriate session cookie after successful QA authentication.
+
+18. Add rate limiting or reasonable protection to the QA credential endpoint so it cannot be brute-forced.
+
+19. Make sure this works on the REGISTERED PUBLISHED deployment:
+    https://cloud-tool-builder--comfort4.replit.app
+
+20. Fully redeploy the published application after implementing the change.
+
+21. Test the actual published URL in a fresh Incognito browser with no WhatsApp session.
+
+Acceptance test:
+
+A fresh browser should be able to:
+
+1. Open:
+   https://cloud-tool-builder--comfort4.replit.app/login
+
+2. Select "QA Demo Access".
+
+3. Enter the QA credential.
+
+4. Successfully authenticate as Test Manager.
+
+5. Reach:
+   https://cloud-tool-builder--comfort4.replit.app/dashboard
+
+6. See Jane Doe, Lodge A1, and ₦500,000 outstanding.
+
+7. Refresh /dashboard and remain authenticated.
+
+8. Open /qa-demo successfully.
+
+The task is NOT complete until this browser-based QA authentication works on the registered published .replit.app deployment.
+
+After implementation, explain exactly what the browser checker should enter/click to access the QA session.

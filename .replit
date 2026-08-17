@@ -1,0 +1,58 @@
+modules = ["nodejs-24", "python-base-3.13"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "api-server-test"
+
+[[workflows.workflow]]
+name = "api-server-test"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/api-server run test"
+
+[workflows.workflow.metadata]
+isValidation = true
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+
+[userenv.development]
+SANDBOX_TEST_MODE = "true"
+SANDBOX_TEST_PHONE_NUMBERS = "+2348030432949,+22990572635"
+WHATSAPP_SKIP_DELIVERY = "true"
+PUBLIC_APP_URL = "https://cloud-tool-builder--comfort4.replit.app"
+WHATSAPP_BUSINESS_PHONE_NUMBER = "+1 (555) 204-7554"
+
+[userenv.production]
+PUBLIC_APP_URL = "https://cloud-tool-builder--comfort4.replit.app"
+WHATSAPP_BUSINESS_PHONE_NUMBER = "15552047554"
+
+[nix]
+channel = "stable-25_05"

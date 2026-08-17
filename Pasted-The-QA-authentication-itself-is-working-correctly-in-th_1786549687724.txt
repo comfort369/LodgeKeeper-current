@@ -1,0 +1,55 @@
+The QA authentication itself is working correctly in the preview environment, but the automated browser check uses our REGISTERED/PUBLISHED application URL:
+
+https://cloud-tool-builder--comfort4.replit.app
+
+The current problem is that the QA/demo bypass is disabled on that deployment, so the browser is redirected to WhatsApp login.
+
+My manager has confirmed that the automated check does NOT use URLs pasted into the conversation. It tests the application's registered URL.
+
+I need you to make the existing QA/demo bypass available on the PUBLISHED/PREVIEW deployment used by the registered app URL.
+
+IMPORTANT SECURITY REQUIREMENT:
+
+Do NOT remove WhatsApp authentication.
+
+Do NOT make the application generally unauthenticated.
+
+Do NOT create a production backdoor.
+
+Instead, configure the published deployment so that the existing QA/demo authentication is enabled for the appropriate preview/QA environment.
+
+The target registered URL is:
+
+https://cloud-tool-builder--comfort4.replit.app
+
+The acceptance test is:
+
+1. Open the registered URL in a fresh Incognito window.
+2. No WhatsApp session.
+3. Go directly to /dashboard.
+4. /dashboard must NOT redirect to /login.
+5. The Test Manager demo session should be established.
+6. The real LodgeKeeper dashboard should load.
+7. Jane Doe should be visible.
+8. Lodge A1 should be visible.
+9. Jane Doe's outstanding balance should be ₦500,000.
+10. Refresh the page and confirm the dashboard remains accessible.
+11. /qa-demo should also be accessible without an existing WhatsApp session.
+
+The existing QA/demo functionality already works correctly on the temporary picard.replit.dev preview. Do NOT rebuild that functionality unless necessary.
+
+Instead, investigate the deployment configuration and make the same existing QA/demo authentication available on the deployment at:
+
+https://cloud-tool-builder--comfort4.replit.app
+
+Also explain exactly how the QA bypass is restricted so that real production users still use WhatsApp authentication.
+
+CRITICAL:
+
+After making the change, test the ACTUAL registered .replit.app URL in a fresh Incognito session yourself.
+
+Do not tell me it is fixed based only on localhost or picard.replit.dev.
+
+The fix is complete only when this exact URL works without a pre-existing session:
+
+https://cloud-tool-builder--comfort4.replit.app/dashboard

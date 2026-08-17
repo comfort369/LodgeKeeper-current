@@ -1,0 +1,81 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[remote "gitsafe-backup"]
+	url = git://gitsafe:5418/backup.git
+	fetch = +refs/heads/*:refs/remotes/gitsafe-backup/*
+	lfsurl = http://gitsafe:5419
+[lfs "http://gitsafe:5419"]
+	locksverify = false
+[remote "subrepl-bd7x5bsu"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-bd7x5bsu/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[lfs]
+	repositoryformatversion = 0
+[remote "subrepl-2k9sgtz7"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-2k9sgtz7/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-y7lydnod"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-y7lydnod/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-nvtlanjm"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-nvtlanjm/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-hcka2vhs"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-hcka2vhs/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-q3bkcznm"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-q3bkcznm/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-mw5l3okr"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-mw5l3okr/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-xg89tvlw"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-xg89tvlw/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-7opvvcot"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-7opvvcot/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-5yf17qgj"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-5yf17qgj/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-yly3jxef"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-yly3jxef/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-0ykpv010"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-0ykpv010/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-g81ha19d"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-g81ha19d/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-hd1dlaae"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-hd1dlaae/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-g2kw7u88"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-g2kw7u88/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-30cykcxg"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-30cykcxg/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace
+[remote "subrepl-41otnbsw"]
+	url = git+ssh://git@ssh.picard.replit.dev:/home/runner/workspace
+	fetch = +refs/heads/*:refs/remotes/subrepl-41otnbsw/*
+	lfsurl = ssh://git@ssh.picard.replit.dev/home/runner/workspace

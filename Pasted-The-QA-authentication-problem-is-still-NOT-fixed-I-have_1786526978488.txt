@@ -1,0 +1,252 @@
+The QA authentication problem is still NOT fixed.
+
+I have now confirmed the deployed preview behavior, and my manager has confirmed the same issue:
+
+- /dashboard redirects to /login when opened without a session.
+- /qa-demo also redirects to /login when opened without a session.
+- Therefore the existing "QA / Demo Access" button shown on the login page does not actually provide browser access.
+- The QA button exists visually, but the authentication/route guard prevents the demo route from loading.
+
+The screenshot confirms that the UI already contains:
+
+1. "Dev mode – magic link generator"
+2. "QA / Demo Access"
+   "Preview-only access for browser QA with deterministic Test Manager data."
+
+DO NOT add another login button.
+
+The problem is now the ROUTE/AUTHENTICATION LOGIC.
+
+==================================================
+EXACT REQUIREMENT
+==================================================
+
+In the PREVIEW/DEVELOPMENT environment ONLY:
+
+A browser with NO existing session must be able to open:
+
+/qa-demo
+
+and reach the real LodgeKeeper dashboard as the deterministic Test Manager.
+
+Also, in the PREVIEW/DEVELOPMENT environment ONLY:
+
+A browser with NO existing session must be able to open:
+
+/dashboard
+
+and reach the real LodgeKeeper dashboard as the deterministic Test Manager.
+
+This is specifically required so an automated browser can enter the application without a physical WhatsApp account.
+
+==================================================
+EXPECTED PREVIEW BEHAVIOR
+==================================================
+
+Incognito browser, no cookies, no session:
+
+https://PREVIEW_URL/qa-demo
+
+→ should NOT redirect to /login
+
+→ should establish the preview-only Test Manager demo session
+
+→ should load the REAL LodgeKeeper dashboard
+
+→ should show the Test Manager's real test data.
+
+Also:
+
+https://PREVIEW_URL/dashboard
+
+→ if no session exists in preview
+
+→ should establish the preview-only Test Manager demo session
+
+→ should load the REAL LodgeKeeper dashboard
+
+→ should NOT redirect to /login.
+
+==================================================
+IMPORTANT: INSPECT THE AUTH MIDDLEWARE
+==================================================
+
+Before changing code, inspect the authentication flow and determine:
+
+1. Which middleware/route guard currently protects /dashboard.
+2. Which middleware/route guard currently protects /qa-demo.
+3. Whether the global auth middleware runs before the /qa-demo handler.
+4. Whether /qa-demo currently exists and what it does.
+5. Why clicking the existing "QA / Demo Access" button eventually results in /login.
+6. Whether the deployed preview environment has the required environment variables.
+7. Whether the deployed preview is running the latest code.
+
+The likely issue is that the authentication guard redirects unauthenticated requests BEFORE the QA/demo route can establish a demo session.
+
+Fix the actual server-side route/authentication logic.
+
+Do not simply hide the redirect with frontend JavaScript.
+
+==================================================
+PREVIEW-ONLY DEMO AUTHENTICATION
+==================================================
+
+Implement a safe preview-only mechanism.
+
+When the application is running in preview/development:
+
+If an unauthenticated request reaches /qa-demo:
+
+→ create or establish a valid authenticated demo session for the Test Manager
+→ then render/redirect to the real /dashboard.
+
+If an unauthenticated request reaches /dashboard in preview:
+
+→ establish the same preview-only demo session
+→ then render the real /dashboard.
+
+The session should use the application's normal authentication/session mechanism wherever practical.
+
+Do NOT create a fake dashboard.
+
+Do NOT simply render static demo HTML.
+
+The browser must actually be authenticated sufficiently to access the real dashboard, tenant records, ledger, and other protected application functionality.
+
+==================================================
+TEST MANAGER DATA
+==================================================
+
+The demo account must contain:
+
+Property Manager:
+Test Manager
+
+Tenant:
+Jane Doe
+
+Unit:
+Lodge A1
+
+Outstanding balance:
+₦500,000
+
+The browser must be able to access the actual tenant/ledger data after entering demo mode.
+
+==================================================
+PRODUCTION SECURITY
+==================================================
+
+This behavior MUST NOT exist in production.
+
+Production behavior must remain:
+
+Unauthenticated /dashboard
+→ /login
+→ WhatsApp authentication
+
+Unauthenticated /qa-demo
+→ should NOT provide demo authentication in production.
+
+Use a SERVER-SIDE environment check.
+
+Do NOT rely only on frontend visibility.
+
+Do NOT create a universal password.
+
+Do NOT create a production backdoor.
+
+Do NOT remove WhatsApp authentication.
+
+==================================================
+VERIFY THE ACTUAL DEPLOYED PREVIEW
+==================================================
+
+After implementing the fix, DO NOT only test localhost.
+
+Test the actual deployed preview URL.
+
+Use an incognito/private browser window so there are:
+
+- no cookies
+- no existing session
+- no WhatsApp authentication
+- no cached authentication state
+
+Test exactly:
+
+TEST 1:
+
+Open:
+
+/qa-demo
+
+Expected:
+The page does NOT redirect to /login.
+The Test Manager demo session is established.
+The real LodgeKeeper dashboard loads.
+
+TEST 2:
+
+Close the incognito window and open a NEW incognito window.
+
+Open:
+
+/dashboard
+
+Expected:
+The page does NOT redirect to /login.
+The Test Manager demo session is established.
+The real LodgeKeeper dashboard loads.
+
+TEST 3:
+
+After entering the dashboard, verify:
+
+- Test Manager is authenticated.
+- Jane Doe exists.
+- Jane Doe is assigned to Lodge A1.
+- Outstanding balance is ₦500,000.
+- The real tenant/ledger pages can be opened.
+
+TEST 4:
+
+Refresh /dashboard.
+
+Expected:
+The dashboard remains accessible.
+
+TEST 5:
+
+Verify that the normal WhatsApp login flow still exists and has not been removed.
+
+==================================================
+IMPORTANT ACCEPTANCE CRITERION
+==================================================
+
+Do not tell me this is fixed merely because the "QA / Demo Access" button is visible.
+
+The fix is ONLY complete if I can open the DEPLOYED PREVIEW URL in a completely fresh incognito browser, with NO session and NO WhatsApp account, and directly open:
+
+/qa-demo
+
+or
+
+/dashboard
+
+without being redirected to /login.
+
+I need to be able to see the REAL LodgeKeeper dashboard and Test Manager ledger data.
+
+After implementing the fix, report:
+
+1. The exact authentication guard that was causing the redirect.
+2. What was changed.
+3. Which files were changed.
+4. How /qa-demo establishes the demo session.
+5. How /dashboard handles an unauthenticated preview request.
+6. How you ensure this cannot happen in production.
+7. The exact deployed preview URL I should test.
+8. The exact results of testing /qa-demo and /dashboard in a fresh incognito session.
+
+Do not implement the WhatsApp payment simulator yet. Solve this authentication blocker completely first.

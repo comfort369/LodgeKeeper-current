@@ -1,0 +1,55 @@
+The registered published deployment now shows the QA access flow, but when I attempt to use it I receive:
+
+"QA access is unavailable. Please refresh and try again."
+
+This is happening on the registered published deployment:
+
+https://cloud-tool-builder--comfort4.replit.app
+
+The temporary picard.replit.dev preview previously worked correctly.
+
+Please diagnose the PUBLISHED deployment configuration. Do not simply add another frontend bypass.
+
+Specifically verify all of the following:
+
+1. Confirm that the secret named exactly:
+
+QA_DEMO_ACCESS_TOKEN
+
+exists in the environment used by the PUBLISHED deployment.
+
+2. Confirm that the published server/runtime can actually read process.env.QA_DEMO_ACCESS_TOKEN (or the appropriate server-side secret mechanism).
+
+3. Confirm that the secret is available to the server/runtime and is NOT expected to be available in client-side JavaScript.
+
+4. Confirm that the published deployment was fully redeployed AFTER the secret was added.
+
+5. Confirm that the QA authentication endpoint is running on the published deployment and is not still configured to use the temporary picard.replit.dev environment.
+
+6. Check the server logs for the actual reason the application returns:
+"QA access is unavailable."
+
+7. Verify that the QA access endpoint is using the exact same secret name:
+QA_DEMO_ACCESS_TOKEN
+
+8. Verify that the QA flow can establish the deterministic Test Manager session.
+
+9. Verify that the published deployment can access the following deterministic QA data after authentication:
+   - Test Manager
+   - Jane Doe
+   - Lodge A1
+   - ₦500,000 outstanding balance
+   - 0 ledger payments initially
+
+10. Do not expose the token in the UI, frontend source, HTML, JavaScript bundle, logs, or error messages.
+
+11. Do not remove or weaken WhatsApp authentication for normal users.
+
+12. After fixing the issue, fully redeploy the PUBLISHED application.
+
+13. Then test this exact URL in a fresh Incognito session:
+https://cloud-tool-builder--comfort4.replit.app
+
+The task is NOT complete if the temporary picard.replit.dev preview works but the published .replit.app deployment still reports "QA access is unavailable."
+
+Please report the specific root cause before or after fixing it.

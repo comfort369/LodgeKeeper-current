@@ -1,0 +1,659 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication and session operations
+  - name: dashboard
+    description: Dashboard overview operations
+  - name: tenants
+    description: Tenant directory operations
+  - name: payments
+    description: Rent payment operations
+  - name: qa
+    description: Preview-only QA and demo operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /auth/request-otp:
+    post:
+      operationId: requestOtp
+      tags: [auth]
+      summary: Send a one-time passcode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OtpRequestInput"
+      responses:
+        "200":
+          description: OTP sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OtpRequestResponse"
+        "400":
+          description: Invalid phone number
+        "429":
+          description: An active code already exists for this phone number
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/verify-otp:
+    post:
+      operationId: verifyOtp
+      tags: [auth]
+      summary: Verify a one-time passcode and start a session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OtpVerifyInput"
+      responses:
+        "200":
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "401":
+          description: Invalid or expired OTP
+  /auth/whatsapp-entry:
+    get:
+      operationId: getWhatsAppEntry
+      tags: [auth]
+      summary: Get the WhatsApp login deep link and QR code
+      responses:
+        "200":
+          description: WhatsApp login entry details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WhatsAppEntryResponse"
+  /auth/magic-link/verify:
+    get:
+      operationId: verifyMagicLink
+      tags: [auth]
+      summary: Verify a one-time WhatsApp magic link
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "400":
+          description: Missing magic-link token
+        "401":
+          description: Invalid, expired, or already-used magic link
+  /auth/session:
+    get:
+      operationId: getSession
+      tags: [auth]
+      summary: Get the current session
+      responses:
+        "200":
+          description: Current authenticated session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "401":
+          description: No active session
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: End the current session
+      responses:
+        "204":
+          description: Session ended
+  /webhooks/whatsapp:
+    get:
+      operationId: verifyWhatsAppWebhook
+      tags: [auth]
+      summary: Verify the Meta WhatsApp webhook subscription
+      parameters:
+        - name: hub.mode
+          in: query
+          required: true
+          schema: { type: string }
+        - name: hub.verify_token
+          in: query
+          required: true
+          schema: { type: string }
+        - name: hub.challenge
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Meta webhook challenge
+          content:
+            text/plain:
+              schema: { type: string }
+        "403":
+          description: Invalid webhook verification token
+    post:
+      operationId: receiveWhatsAppWebhook
+      tags: [auth]
+      summary: Acknowledge an incoming WhatsApp message
+      description: Acknowledges immediately and processes the message asynchronously.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WhatsAppWebhookPayload"
+      responses:
+        "200":
+          description: Webhook acknowledged
+        "403":
+          description: Invalid Meta webhook signature
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard overview
+      responses:
+        "200":
+          description: Dashboard overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+  /tenants:
+    get:
+      operationId: listTenants
+      tags: [tenants]
+      summary: List tenants
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [all, paid, due, overdue]
+            default: all
+      responses:
+        "200":
+          description: Tenant directory
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tenant"
+    post:
+      operationId: createTenant
+      tags: [tenants]
+      summary: Add a tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantInput"
+      responses:
+        "201":
+          description: Tenant created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+  /payments:
+    get:
+      operationId: listPayments
+      tags: [payments]
+      summary: List rent payments
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [all, verified, pending, flagged]
+            default: all
+      responses:
+        "200":
+          description: Payment history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+    post:
+      operationId: createPayment
+      tags: [payments]
+      summary: Record a forwarded payment alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentInput"
+      responses:
+        "201":
+          description: Payment recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+  /payments/{id}/verify:
+    patch:
+      operationId: verifyPayment
+      tags: [payments]
+      summary: Verify a pending payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Verified payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+  /qa/status:
+    get:
+      operationId: getQaStatus
+      tags: [qa]
+      summary: Check whether preview QA mode is enabled
+      responses:
+        "200":
+          description: QA mode status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QaStatus"
+        "404":
+          description: QA mode is unavailable
+  /qa/config:
+    get:
+      operationId: getQaConfig
+      tags: [qa]
+      summary: Check whether QA access is available
+      responses:
+        "200":
+          description: QA access configuration without the credential
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QaConfig"
+        "404":
+          description: QA mode is unavailable
+  /qa/access:
+    post:
+      operationId: requestQaAccess
+      tags: [qa]
+      summary: Enter the QA account with the published credential when required
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QaAccessInput"
+      responses:
+        "200":
+          description: QA session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "400":
+          description: The published QA credential was not provided
+        "401":
+          description: The published QA credential was invalid
+        "429":
+          description: Too many published QA credential attempts
+        "404":
+          description: QA mode is unavailable
+  /qa/fixture:
+    get:
+      operationId: getQaFixture
+      tags: [qa]
+      summary: Get deterministic preview QA fixture state
+      responses:
+        "200":
+          description: QA fixture state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QaFixture"
+        "401":
+          description: QA access required
+  /qa/simulate-payment:
+    post:
+      operationId: simulateQaPayment
+      tags: [qa]
+      summary: Parse a simulated forwarded WhatsApp payment alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QaPaymentAlertInput"
+      responses:
+        "200":
+          description: Extracted payment alert awaiting confirmation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QaPaymentAlert"
+        "400":
+          description: Invalid payment alert
+  /qa/simulate-payment/confirm:
+    post:
+      operationId: confirmQaPayment
+      tags: [qa]
+      summary: Confirm a parsed QA payment alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QaPaymentConfirmationInput"
+      responses:
+        "200":
+          description: Confirmed ledger payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "400":
+          description: Payment could not be confirmed
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    AuthUser:
+      type: object
+      required: [id, name, phoneNumber]
+      properties:
+        id: { type: number }
+        name: { type: string }
+        phoneNumber: { type: string }
+    AuthSession:
+      type: object
+      required: [authenticated, user]
+      properties:
+        authenticated: { type: boolean }
+        user:
+          $ref: "#/components/schemas/AuthUser"
+    OtpRequestInput:
+      type: object
+      required: [phoneNumber]
+      properties:
+        phoneNumber: { type: string, minLength: 7 }
+    OtpRequestResponse:
+      type: object
+      required: [success, message, otpSent, expiresInSeconds, maskedPhone, sandboxTestMode]
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        otpSent: { type: boolean }
+        expiresInSeconds: { type: number, format: int32 }
+        maskedPhone: { type: string }
+        sandboxTestMode: { type: boolean }
+        devOtp: { type: string }
+    OtpVerifyInput:
+      type: object
+      required: [phoneNumber, code]
+      properties:
+        phoneNumber: { type: string, minLength: 7 }
+        code: { type: string, pattern: "^[0-9]{4,6}$" }
+    WhatsAppEntryResponse:
+      type: object
+      required: [configured, deepLink, qrCodeUrl]
+      properties:
+        configured: { type: boolean }
+        deepLink:
+          type: [string, "null"]
+        qrCodeUrl:
+          type: [string, "null"]
+    WhatsAppWebhookPayload:
+      type: object
+      properties:
+        object: { type: string }
+        entry:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              changes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field: { type: string }
+                    value: { type: object, additionalProperties: true }
+                  additionalProperties: true
+            additionalProperties: true
+      additionalProperties: true
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    Dashboard:
+      type: object
+      required: [agent, metrics, upcoming, recentActivity]
+      properties:
+        agent:
+          $ref: "#/components/schemas/Agent"
+        metrics:
+          $ref: "#/components/schemas/DashboardMetrics"
+        upcoming:
+          type: array
+          items:
+            $ref: "#/components/schemas/UpcomingPayment"
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/Activity"
+    Agent:
+      type: object
+      required: [name, businessName, unitsManaged, whatsappNumber]
+      properties:
+        name: { type: string }
+        businessName: { type: string }
+        unitsManaged: { type: number, format: int32 }
+        whatsappNumber: { type: string }
+    DashboardMetrics:
+      type: object
+      required: [collected, expected, collectionRate, verifiedPayments, pendingReview, overdue]
+      properties:
+        collected: { type: number }
+        expected: { type: number }
+        collectionRate: { type: number }
+        verifiedPayments: { type: number, format: int32 }
+        pendingReview: { type: number, format: int32 }
+        overdue: { type: number, format: int32 }
+    UpcomingPayment:
+      type: object
+      required: [id, tenantName, property, amount, dueDate, status, initials]
+      properties:
+        id: { type: number, format: int32 }
+        tenantName: { type: string }
+        property: { type: string }
+        amount: { type: number }
+        dueDate: { type: string }
+        status:
+          type: string
+          enum: [dueSoon, overdue, paid]
+        initials: { type: string }
+    Activity:
+      type: object
+      required: [id, title, detail, timestamp, type]
+      properties:
+        id: { type: number, format: int32 }
+        title: { type: string }
+        detail: { type: string }
+        timestamp: { type: string }
+        type:
+          type: string
+          enum: [payment, reminder, tenant, receipt]
+    Tenant:
+      type: object
+      required: [id, name, phone, property, unit, rent, dueDate, status, initials]
+      properties:
+        id: { type: number, format: int32 }
+        name: { type: string }
+        phone: { type: string }
+        property: { type: string }
+        unit: { type: string }
+        rent: { type: number }
+        dueDate: { type: string }
+        status:
+          type: string
+          enum: [paid, due, overdue]
+        initials: { type: string }
+    TenantInput:
+      type: object
+      required: [name, phone, property, unit, rent, dueDate]
+      properties:
+        name: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 7 }
+        property: { type: string, minLength: 1 }
+        unit: { type: string, minLength: 1 }
+        rent: { type: number, minimum: 0 }
+        dueDate: { type: string, minLength: 1 }
+    Payment:
+      type: object
+      required: [id, tenantName, property, amount, reference, paidAt, status, source, initials]
+      properties:
+        id: { type: number, format: int32 }
+        tenantName: { type: string }
+        property: { type: string }
+        amount: { type: number }
+        reference: { type: string }
+        paidAt: { type: string }
+        status:
+          type: string
+          enum: [verified, pending, flagged]
+        source:
+          type: string
+          enum: [whatsapp, bank, manual]
+        initials: { type: string }
+    PaymentInput:
+      type: object
+      required: [tenantName, amount, reference, source]
+      properties:
+        tenantName: { type: string, minLength: 1 }
+        amount: { type: number, minimum: 0 }
+        reference: { type: string, minLength: 1 }
+        source:
+          type: string
+          enum: [whatsapp, bank, manual]
+    QaStatus:
+      type: object
+      required: [enabled, label, testManager]
+      properties:
+        enabled: { type: boolean }
+        label: { type: string }
+        testManager:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string }
+    QaConfig:
+      type: object
+      required: [enabled, credentialRequired]
+      properties:
+        enabled: { type: boolean }
+        credentialRequired: { type: boolean }
+    QaAccessInput:
+      type: object
+      required: [credential]
+      properties:
+        credential: { type: string, minLength: 1 }
+    QaPaymentAlertInput:
+      type: object
+      required: [sender, message]
+      properties:
+        sender: { type: string, minLength: 2 }
+        message: { type: string, minLength: 8 }
+    QaPaymentConfirmationInput:
+      type: object
+      required: [draftId]
+      properties:
+        draftId: { type: string, minLength: 1 }
+    QaMatchedTenant:
+      type: object
+      required: [id, name, property, unit]
+      properties:
+        id: { type: number }
+        name: { type: string }
+        property: { type: string }
+        unit: { type: string }
+    QaPaymentAlert:
+      type: object
+      required: [draftId, sender, message, amount, reference, paymentMethod, matchedTenant]
+      properties:
+        draftId: { type: string }
+        sender: { type: string }
+        message: { type: string }
+        amount: { type: number }
+        reference: { type: string }
+        paymentMethod: { type: string }
+        matchedTenant:
+          anyOf:
+            - $ref: "#/components/schemas/QaMatchedTenant"
+            - type: "null"
+    QaFixture:
+      type: object
+      required: [tenant, payments, outstandingBalance]
+      properties:
+        tenant:
+          anyOf:
+            - $ref: "#/components/schemas/Tenant"
+            - type: "null"
+        payments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Payment"
+        outstandingBalance: { type: number }
+

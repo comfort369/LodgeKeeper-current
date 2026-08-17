@@ -1,0 +1,298 @@
+We ran the first browser QA scenario for LodgeKeeper and the test was blocked by authentication.
+
+QA REPORT:
+The preview environment currently requires WhatsApp-based authentication/magic-link authentication. The browser QA agent cannot access a physical WhatsApp device, so it cannot get past the login screen and therefore cannot test the internal LodgeKeeper workflow.
+
+The specific scenario we need to test is:
+
+Payment Alert → WhatsApp → Payment Extraction → Tenant Matching → Confirmation → Ledger Update → Outstanding Balance Update
+
+The QA agent reported:
+
+"Strict WhatsApp-only authentication blocks verification of internal features without a test bypass."
+
+It recommended:
+
+"Provide a developer bypass or 'demo mode' for the preview environment to allow QA teams to verify internal features without a physical WhatsApp device."
+
+IMPORTANT:
+Do NOT weaken, remove, or bypass WhatsApp authentication in the production environment.
+
+Instead, implement a PREVIEW/STAGING-ONLY QA/DEMO MODE that allows browser-based testing while preserving the real LodgeKeeper payment-processing logic.
+
+==================================================
+REQUIRED FIX
+==================================================
+
+1. CREATE PREVIEW-ONLY QA/DEMO ACCESS
+
+Add a clearly identifiable QA/demo access option to the preview/staging environment.
+
+The QA tester should be able to enter LodgeKeeper without requiring a physical WhatsApp device.
+
+For example:
+
+"Demo / QA Access"
+→ "Continue as Test Manager"
+
+Use whatever implementation is safest and most compatible with the existing authentication architecture.
+
+This access must ONLY work in the preview/development/staging environment.
+
+It must NEVER be enabled in production.
+
+Do not expose test credentials or QA bypasses in the production build.
+
+==================================================
+2. CREATE A PRECONFIGURED TEST ACCOUNT
+==================================================
+
+Create or seed a test property-manager account for QA.
+
+Test data:
+
+Property Manager:
+Test Manager
+
+Tenant:
+Jane Doe
+
+Unit:
+Lodge A1
+
+Outstanding rent balance:
+₦500,000
+
+The test account should contain the necessary property, tenant, unit, ledger, and balance data for the scenario.
+
+Make the test data deterministic so the browser QA agent can reliably run the same scenario repeatedly.
+
+==================================================
+3. CREATE A QA-ONLY WHATSAPP/PAYMENT SIMULATOR
+==================================================
+
+The browser QA agent cannot interact with a physical WhatsApp account.
+
+Therefore, provide a preview-only mechanism for simulating the WhatsApp message that LodgeKeeper would normally receive.
+
+The simulator should allow QA to submit a payment alert such as:
+
+Sender: Jane Doe
+Amount: ₦500,000
+Transaction Reference: TXN-889012
+Payment Method: Bank Transfer
+
+Example payment alert:
+
+"Credit Alert: Your account has been credited with ₦500,000. Ref: TXN-889012"
+
+The simulator should represent the action of the property manager forwarding this payment alert to LodgeKeeper.
+
+IMPORTANT:
+
+Do NOT simply insert the payment directly into the ledger.
+
+The simulated WhatsApp message must pass through the SAME payment-processing pipeline used by the real WhatsApp workflow.
+
+The intended flow is:
+
+Simulated WhatsApp message
+→ message received by LodgeKeeper
+→ payment information extracted
+→ tenant identified/matched
+→ payment presented for confirmation if required
+→ payment confirmed
+→ ledger updated
+→ outstanding balance updated
+
+This is critical because we are testing the actual LodgeKeeper workflow, not creating a fake successful ledger state.
+
+==================================================
+4. PRESERVE THE REAL PAYMENT PROCESSING LOGIC
+==================================================
+
+Do not create a separate fake implementation of payment processing just for QA.
+
+Reuse the existing functions/services/components used by the real WhatsApp workflow wherever possible.
+
+If the current WhatsApp integration is tightly coupled to an external provider, create a clean abstraction/interface so that:
+
+Production:
+Real WhatsApp message → same processing service
+
+Preview:
+Simulated WhatsApp message → same processing service
+
+The input source can differ, but the payment parsing, matching, confirmation, ledger creation, and balance update logic should be shared.
+
+==================================================
+5. MAKE TENANT MATCHING TESTABLE
+==================================================
+
+When the test payment is submitted, LodgeKeeper should identify:
+
+Jane Doe
+Unit Lodge A1
+
+The system should display the extracted payment information before final confirmation where that is part of the existing workflow.
+
+The QA agent should be able to verify that:
+
+- Sender is extracted correctly
+- Amount is extracted correctly
+- Transaction reference is extracted correctly
+- Payment method is identified correctly
+- Correct tenant is matched
+- Correct unit is matched
+
+==================================================
+6. VERIFY LEDGER UPDATE
+==================================================
+
+After confirmation, the system should create a real ledger transaction.
+
+Expected transaction:
+
+Tenant: Jane Doe
+Unit: Lodge A1
+Amount: ₦500,000
+Reference: TXN-889012
+Status: Reconciled/Completed (use the application's existing terminology)
+
+Jane Doe's outstanding balance should change:
+
+Before:
+₦500,000
+
+After:
+₦0
+
+Do not hard-code the balance display to ₦0.
+
+The balance must actually be calculated from the ledger/payment data so that QA is testing the real functionality.
+
+==================================================
+7. MAKE THE QA FLOW EASY FOR A BROWSER AGENT
+==================================================
+
+The QA agent should be able to:
+
+1. Enter the preview environment.
+2. Use Demo/QA Access.
+3. Access the preconfigured test property.
+4. Open the QA WhatsApp/payment simulator.
+5. Submit the test payment alert.
+6. Observe LodgeKeeper extracting the payment details.
+7. Confirm the payment.
+8. Navigate to the tenant/ledger view.
+9. Verify the ₦500,000 transaction.
+10. Verify the outstanding balance changed to ₦0.
+
+Avoid requiring:
+- Physical WhatsApp devices
+- SMS verification
+- Real phone numbers
+- Production credentials
+- Manual database editing
+
+==================================================
+8. SECURITY REQUIREMENTS
+==================================================
+
+This is extremely important.
+
+The QA/demo functionality must be restricted to the preview/development/staging environment.
+
+Implement an environment check such as the application's existing environment configuration.
+
+Production must NOT:
+- expose Demo/QA Access
+- expose the WhatsApp simulator
+- accept QA authentication tokens
+- expose test accounts
+- expose test credentials
+- allow unauthorized authentication bypass
+
+Do not hard-code a universal production password or backdoor.
+
+Use environment variables/configuration where appropriate.
+
+==================================================
+9. DO NOT BREAK EXISTING FUNCTIONALITY
+==================================================
+
+Before making changes:
+
+- Inspect the existing authentication implementation.
+- Inspect the WhatsApp integration.
+- Inspect the payment parsing/processing logic.
+- Inspect tenant matching.
+- Inspect ledger/transaction creation.
+- Inspect balance calculation.
+
+Reuse existing architecture wherever possible.
+
+Do not rewrite working systems unnecessarily.
+
+After implementation, test that:
+- Existing production authentication remains unchanged.
+- Existing WhatsApp processing remains unchanged.
+- Existing ledger functionality remains unchanged.
+- Demo mode only affects preview/staging.
+
+==================================================
+10. ADD CLEAR QA LABELING
+==================================================
+
+Clearly label the preview-only functionality as something like:
+
+"QA / Demo Environment"
+
+This prevents confusion between the simulated WhatsApp workflow and the real production WhatsApp integration.
+
+==================================================
+ACCEPTANCE CRITERIA
+==================================================
+
+The fix is complete only when all of the following are true:
+
+[ ] Browser QA can enter the preview environment without a physical WhatsApp device.
+
+[ ] QA can access the preconfigured Test Manager account.
+
+[ ] Jane Doe exists under Lodge A1 with an initial outstanding balance of ₦500,000.
+
+[ ] QA can submit/simulate the payment alert:
+
+    Sender: Jane Doe
+    Amount: ₦500,000
+    Reference: TXN-889012
+    Method: Bank Transfer
+
+[ ] The simulated message goes through the same payment-processing logic as the real WhatsApp workflow.
+
+[ ] LodgeKeeper extracts the payment information.
+
+[ ] LodgeKeeper correctly matches Jane Doe / Lodge A1.
+
+[ ] QA can confirm the payment.
+
+[ ] A real ledger transaction is created.
+
+[ ] The transaction contains the correct ₦500,000 amount and TXN-889012 reference.
+
+[ ] Jane Doe's outstanding balance changes from ₦500,000 to ₦0 based on actual ledger data.
+
+[ ] The QA/demo access does not work in production.
+
+[ ] The real WhatsApp authentication flow remains unchanged.
+
+[ ] The real WhatsApp payment-processing flow remains unchanged.
+
+After implementing the fix, run appropriate tests and report:
+1. What files/components were changed.
+2. How preview-only access is restricted.
+3. How the WhatsApp simulator connects to the existing payment-processing pipeline.
+4. How the test data is seeded.
+5. The exact steps I should use to verify the fix manually.
+6. Any remaining limitations that could prevent browser QA from completing Scenario 1.

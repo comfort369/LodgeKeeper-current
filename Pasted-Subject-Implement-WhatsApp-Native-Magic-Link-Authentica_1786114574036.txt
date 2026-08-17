@@ -1,0 +1,36 @@
+Subject: Implement WhatsApp-Native "Magic Link" Authentication for Lodgekeeper
+Context:
+We are pivoting the Lodgekeeper login flow to be entirely WhatsApp-native. We are abandoning Meta’s "Authentication Templates" and Business Verification requirements. Instead, we will use Session Messages triggered by incoming user messages.
+Objective:
+Build a passwordless, OTP-less login system where the user’s WhatsApp number is their unique identifier.
+Technical Requirements:
+Entry Point Logic:
+Create a WhatsApp Deep Link (e.g., https://wa.me/YOUR_NUMBER?text=Login) and a QR code generator logic.
+When the user clicks this, it opens WhatsApp with a pre-filled message "Login to Lodgekeeper".
+Webhook Handler (Incoming Message):
+Set up a webhook to listen for incoming messages from the Meta Cloud API.
+When a message is received:
+Capture the user’s phone number (from field).
+Check if the user exists in the Lodgekeeper database. If not, create a new user profile linked to that phone number.
+Generate a Secure Unique Token (UUID).
+Store this token in a sessions table in the database, mapped to the phone number, with an expiry time of 10 minutes.
+Magic Link Generation & Delivery:
+Generate a URL: https://app.lodgekeeper.com/auth/verify?token=YOUR_SECURE_TOKEN.
+Send a Session Message (Free Form) back to the user via the WhatsApp API:
+Message Content: "Welcome to Lodgekeeper! Click here to securely access your dashboard: [URL]. This link expires in 10 minutes."
+Crucial: Since this is a reply to a user-initiated message, ensure the code does not call a template ID, but sends a standard text object.
+Frontend Authentication Logic:
+Create the /auth/verify route in the web app.
+This route should:
+Extract the token from the URL.
+Validate the token against the database (check if it exists and is not expired).
+If valid, log the user in (create a JWT or Session Cookie) and redirect them to the Lodgekeeper dashboard.
+Invalidate the token immediately after one-time use.
+Error Handling & Stability:
+Address the 502 errors by ensuring the Webhook acknowledges Meta’s POST request with a 200 OK immediately before processing the logic.
+Use an asynchronous task (like a background worker) to send the WhatsApp reply so the webhook doesn't timeout.
+Deliverables:
+Database schema for Users and Auth_Tokens.
+Node.js (or preferred language) code for the Webhook listener.
+The function to send the "Magic Link" via WhatsApp Session Message.
+The Frontend route logic for token verification.

@@ -1,0 +1,171 @@
+The latest manager/browser QA report confirms that the authentication blocker is STILL present in the deployed preview environment.
+
+MANAGER FEEDBACK:
+
+"Comfort — the scenario re-ran and still isn't passing. The blocker now is your auth: the app only lets users in through WhatsApp (wa.me links), so the automated check can't reach the dashboard to verify the ledger or the payment matching. That's why it keeps failing.
+
+Add a sandbox or dev bypass — a test login, a bypass token, or test credentials for a preview environment — so the ledger features can be verified without a real WhatsApp account. Keep the WhatsApp flow for real users, but give the check a way in.
+
+Once that's in, tell me and I'll run the interface check again."
+
+IMPORTANT:
+The previous attempt to add QA/demo access did NOT solve the problem from the browser's perspective.
+
+Do not assume the previous implementation is working. Diagnose why the deployed preview environment still exposes only WhatsApp authentication.
+
+==================================================
+PRIMARY OBJECTIVE
+==================================================
+
+Make the DEPLOYED PREVIEW environment accessible to an automated browser without requiring a real WhatsApp account.
+
+Production must continue using WhatsApp authentication exactly as before.
+
+==================================================
+FIRST: INSPECT THE CURRENT IMPLEMENTATION
+==================================================
+
+Before changing code:
+
+1. Inspect the current authentication implementation.
+2. Identify how the application determines whether it is running in development, preview/staging, or production.
+3. Identify the actual URL/environment being used for browser QA.
+4. Determine whether the previously requested QA/demo authentication exists in the code.
+5. If it exists, determine why it is not visible or usable from the deployed preview URL.
+6. Check whether environment variables are correctly configured in the deployed preview environment.
+7. Check whether the frontend and backend are using the same environment configuration.
+8. Check whether authentication middleware/server routes are blocking the sandbox session.
+9. Check whether the preview deployment is actually running the latest code.
+
+Do not just inspect the local development environment. The important requirement is that the mechanism works in the DEPLOYED PREVIEW environment used by the browser QA check.
+
+==================================================
+IMPLEMENT ONE RELIABLE PREVIEW AUTH METHOD
+==================================================
+
+Choose the safest/simple implementation compatible with the existing architecture.
+
+Preferred option:
+
+A clearly visible preview-only:
+
+"QA / Demo Access"
+
+button on the login page.
+
+Clicking it should authenticate as a preconfigured test property manager and redirect to the REAL dashboard.
+
+Alternatively, if the existing architecture makes this difficult, use:
+
+- preview-only test credentials, OR
+- a preview-only bypass token.
+
+The solution must be accessible to the automated browser.
+
+Do NOT require:
+
+- WhatsApp
+- wa.me
+- SMS
+- a physical phone
+- a real phone number
+- magic-link delivery
+
+==================================================
+CRITICAL SECURITY REQUIREMENT
+==================================================
+
+This must NEVER become a production authentication bypass.
+
+The sandbox mechanism must be restricted by a server-side environment check.
+
+Do NOT rely only on hiding the button with frontend code.
+
+Do NOT create a universal hardcoded password that works in production.
+
+Do NOT remove WhatsApp authentication.
+
+Production:
+
+WhatsApp authentication remains the only normal authentication flow.
+
+Preview:
+
+WhatsApp authentication remains available, but QA/Sandbox authentication is additionally available.
+
+==================================================
+TEST ACCOUNT
+==================================================
+
+Create/use a deterministic test account:
+
+Property Manager:
+Test Manager
+
+Tenant:
+Jane Doe
+
+Unit:
+Lodge A1
+
+Outstanding balance:
+₦500,000
+
+The account must be able to access the real LodgeKeeper dashboard and tenant/ledger functionality.
+
+Do not create a mock dashboard.
+
+==================================================
+MANDATORY VERIFICATION
+==================================================
+
+After implementing the fix, verify the DEPLOYED PREVIEW environment, not just local development.
+
+Test:
+
+1. Open the exact preview URL used for QA.
+2. Navigate to /login.
+3. Confirm a visible QA/Sandbox access method exists.
+4. Use it.
+5. Confirm authentication succeeds without WhatsApp.
+6. Confirm the browser reaches the real /dashboard.
+7. Confirm the Test Manager account is loaded.
+8. Confirm Jane Doe exists.
+9. Confirm Lodge A1 exists.
+10. Confirm Jane Doe's outstanding balance is ₦500,000.
+11. Refresh the page and confirm the authenticated session persists appropriately.
+12. Confirm navigating directly to /dashboard does not redirect back to /login after authentication.
+13. Confirm production does NOT expose the QA authentication mechanism.
+
+==================================================
+IMPORTANT: DO NOT MOVE ON TO THE PAYMENT SIMULATOR YET
+==================================================
+
+Do NOT implement additional WhatsApp/payment simulation features until this authentication blocker is definitively solved.
+
+The immediate goal is only:
+
+Browser QA
+→ Preview login
+→ Sandbox/QA authentication
+→ Real dashboard
+→ Test Manager
+→ Jane Doe
+→ Ledger accessible
+
+==================================================
+FINAL REPORT
+==================================================
+
+After making the changes, tell me:
+
+1. Why the previous QA bypass was not accessible to the browser.
+2. What you changed.
+3. Which files were changed.
+4. What environment variable/configuration controls the preview-only access.
+5. The exact preview URL/path where QA access is available.
+6. The exact visible button/credentials/token the browser QA agent should use.
+7. How you verified the deployed preview environment.
+8. How you verified that production cannot use the bypass.
+
+Do not tell me the fix is complete unless you have verified that the deployed preview environment actually allows an unauthenticated browser to reach the real dashboard through the new QA mechanism.

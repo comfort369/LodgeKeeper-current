@@ -1,0 +1,88 @@
+The browser QA test has been attempted again and is still blocked at authentication.
+
+CURRENT QA REPORT:
+
+- /login only provides WhatsApp authentication.
+- /signup only provides WhatsApp authentication.
+- Both flows redirect to wa.me links.
+- Direct navigation to /dashboard redirects back to /login.
+- The browser QA agent cannot access a real WhatsApp account.
+- The browser QA agent searched the JS bundle and found no developer/test bypass.
+- Therefore it cannot reach the dashboard, tenant records, ledger, or payment-processing functionality.
+
+We need to fix the PREVIEW/DEVELOPMENT environment so browser QA can authenticate without a physical WhatsApp account.
+
+IMPORTANT:
+Do NOT modify or weaken production WhatsApp authentication.
+
+Implement a clearly discoverable PREVIEW-ONLY SANDBOX LOGIN.
+
+REQUIREMENTS:
+
+1. Detect the application's preview/development environment using the existing environment configuration.
+
+2. In preview/development only, add a visible option on the login page:
+
+   "QA / Demo Access"
+
+3. Clicking "QA / Demo Access" should authenticate the user as a preconfigured test property manager.
+
+4. The sandbox login must NOT require:
+   - WhatsApp
+   - a physical phone
+   - SMS
+   - a magic link
+   - registration
+
+5. The test account should contain:
+
+   Property Manager: Test Manager
+   Tenant: Jane Doe
+   Unit: Lodge A1
+   Outstanding balance: ₦500,000
+
+6. After selecting QA / Demo Access, the browser must be redirected to the actual authenticated dashboard, not a mock dashboard.
+
+7. The authenticated session must use the same authorization/session mechanism used by the application internally wherever practical. Do not simply hide the login page with frontend JavaScript.
+
+8. Direct navigation to /dashboard in preview should work after the QA session has been established.
+
+9. Production MUST NOT expose:
+   - QA / Demo Access
+   - sandbox authentication
+   - test credentials
+   - developer bypasses
+   - test accounts
+
+10. Do not create a universal hardcoded password or secret backdoor.
+
+11. Add clear visual labeling that this is a Preview/QA environment.
+
+12. Inspect the existing authentication architecture before modifying it. Reuse existing session/authentication mechanisms where possible.
+
+13. After implementing the change, test the following exact flow:
+
+   Open preview login
+   → See "QA / Demo Access"
+   → Click it
+   → Become authenticated as Test Manager
+   → Reach /dashboard
+   → Navigate to the tenant/ledger area
+   → See Jane Doe / Lodge A1
+   → See ₦500,000 outstanding balance
+
+14. Report exactly:
+   - Which files were changed
+   - How the sandbox authentication works
+   - How you ensure it cannot run in production
+   - What URL/path the browser QA agent should use
+   - The exact visible button/text the QA agent should click
+   - How the Test Manager data is seeded
+
+DO NOT implement the WhatsApp payment simulator yet.
+
+First solve and verify the authentication blocker only.
+
+The immediate acceptance criterion is:
+
+A browser-based QA agent with no WhatsApp account must be able to open the preview environment, click the visible QA/Demo Access option, become authenticated as Test Manager, and reach the real LodgeKeeper dashboard and test tenant data.

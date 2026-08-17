@@ -1,0 +1,27 @@
+Technical Task: Pivot to WhatsApp OTP Auth & Frictionless Onboarding
+Context:
+The current signup flow is too heavy for our target demographic (Lagos property agents). We need to replace the traditional Email/Password/Name registration with a lean, WhatsApp/SMS-based One-Time Password (OTP) system. This will minimize "Time to Value" by allowing agents to record payments immediately.
+Objective:
+Refactor the authentication system to use phone numbers as the primary identifier and redirect users immediately to the "Record Payment" feature upon verification.
+1. Refactor Signup/Login UI (The "Lean" Screen)
+Simplify Input: Replace the Full Name, Email, and Password fields with a single input field: WhatsApp Number.
+OTP Interface: Create a second state/screen for entering the 4 or 6-digit OTP code received via WhatsApp/SMS.
+Remove Onboarding Barriers: Do not ask for Name or Email during the initial signup. These can be collected later in a "Profile" section if needed.
+2. Backend Auth Logic (OTP Implementation)
+Identity Logic: Update the User model to use phone_number as the unique identifier instead of email.
+OTP Generation: Implement a service to generate a short-lived OTP (e.g., valid for 5-10 minutes).
+Mock/Integration:
+Development: Log the OTP to the console or a mock UI notification for testing.
+Production Ready: Prepare the logic to integrate with a gateway (like Twilio, Termii, or a WhatsApp API).
+Verification: Create an endpoint to verify the OTP and issue a session token (JWT/Cookie) upon success.
+3. Redirect to "First Value"
+Post-Auth Flow: Immediately upon successful OTP verification, redirect the user directly to the "Record Payment" flow.
+Bypass Dashboard: Do not land them on a generic dashboard; the goal is to let them perform their primary task (recording a payment) instantly.
+4. Remove Legacy "Demo" Constraints
+Eliminate 'Abigail': Ensure all references to the hardcoded 'Abigail' demo account are removed. The app must start with a clean state where the user object is populated dynamically from the OTP login.
+Persistence: Ensure the phone-number-based session persists across page refreshes.
+5. Success Criteria for Re-Run
+Navigate to /signup and see only a Phone Number field.
+Enter a number, receive/enter an OTP, and get redirected straight to "Record Payment".
+The system should not ask for a password at any point.
+The "Record Payment" view should correctly associate the data with the new phone-number-based account.

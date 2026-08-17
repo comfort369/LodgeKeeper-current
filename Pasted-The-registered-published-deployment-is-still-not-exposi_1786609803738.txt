@@ -1,0 +1,57 @@
+The registered published deployment is still not exposing the QA/demo access.
+
+I have personally opened the registered published URL in a fresh browser session after the latest deployment:
+
+https://cloud-tool-builder--comfort4.replit.app
+
+The login page still shows only:
+- Open WhatsApp
+- QR code
+- Create an account
+
+There is no QA/Demo access option.
+
+This means the QA_DEMO_ACCESS_TOKEN secret alone has not made the published deployment testable.
+
+Please investigate and fix the published deployment.
+
+Requirements:
+
+1. The registered published URL must support a secure QA/demo authentication path for the automated browser check.
+
+2. The QA path must use the QA_DEMO_ACCESS_TOKEN securely.
+
+3. The token must NOT be exposed in frontend source code, JavaScript bundles, HTML, logs, or public configuration.
+
+4. Normal users must continue to use WhatsApp authentication.
+
+5. Do not make /dashboard generally unauthenticated.
+
+6. The QA access should establish the deterministic Test Manager demo session.
+
+7. The published deployment must allow the browser check to reach:
+   /dashboard
+   /tenants
+   /payments
+   /qa-demo
+
+8. The deterministic test data must remain:
+   Test Manager
+   Jane Doe
+   Lodge A1
+   Outstanding balance: ₦500,000
+   Ledger payments: 0 before the payment scenario is executed.
+
+9. Most importantly, determine HOW the automated browser checker is expected to present the QA_DEMO_ACCESS_TOKEN. Do not assume that simply storing the secret is sufficient.
+
+10. Publish/redeploy the application after making the necessary changes.
+
+11. After deployment, personally verify the ACTUAL registered URL in a fresh Incognito browser with no WhatsApp session.
+
+The acceptance test is:
+
+https://cloud-tool-builder--comfort4.replit.app/dashboard
+
+must be accessible through the supported QA authentication mechanism and must load the real Test Manager dashboard.
+
+Do not consider this complete if only the temporary picard.replit.dev preview works.

@@ -1,0 +1,31 @@
+Technical Task: Direct WhatsApp Business API Integration for OTP Auth
+Context:
+We are moving away from Email/Password and third-party "plug-and-play" services. You will implement a direct connection to the Meta WhatsApp Business API to handle OTP (One-Time Password) authentication. This fulfills the requirement for a low-friction, Lagos-agent-optimized signup flow without requiring a Replit plan upgrade.
+Objective:
+Replace the current auth system with a Phone Number + WhatsApp OTP flow.
+1. Backend: Meta API Integration
+API Configuration: Use the standard HTTPS module (or axios/node-fetch) to communicate with the Meta Graph API.
+Endpoint: https://graph.facebook.com/v20.0/{PHONE_NUMBER_ID}/messages
+Authorization: Use a Bearer Token (stored in Replit Secrets as WHATSAPP_ACCESS_TOKEN).
+OTP Generation: Create a utility to generate a 6-digit numeric code and store it in the database (or a temporary cache like Redis/in-memory map) linked to the phone number with a 5-minute expiration.
+Template Messaging: Use a pre-approved "OTP" or "Authentication" message template from the Meta Developer Dashboard to send the code to the user's phone number.
+2. Frontend: The "Lagos Agent" Signup Flow
+Screen 1 (Identifier): A clean, mobile-responsive input field for "WhatsApp Number" only. Remove Name, Email, and Password fields.
+Screen 2 (Verification): An OTP entry screen that appears after the user clicks "Send Code."
+Error Handling: Provide clear feedback if the phone number is invalid or if the Meta API returns an error.
+3. Session Management & Redirection
+Validation: Upon entering the correct OTP, the backend should issue a session (JWT or Cookie).
+First Value Redirect: Immediately redirect the user to the "Record Payment" flow. Do not show a generic dashboard.
+Cleanup: Ensure the hardcoded 'Abigail' demo session is completely removed. All session data must now be derived from the verified phone number.
+4. Implementation Details (Replit Environment)
+Secrets Tool: Ensure all sensitive keys (WHATSAPP_ACCESS_TOKEN, PHONE_NUMBER_ID, APP_ID) are accessed via process.env and stored in Replit's "Secrets" tab.
+Webhook (Optional/Future): Prepare the backend to potentially receive status updates from Meta, though for now, the priority is sending the OTP.
+5. Success Criteria for the Re-Check
+Direct Navigation: Visiting /signup shows only a phone number input.
+API Call: Entering a number triggers a POST request to Meta's API (verified via server logs).
+Verification: Entering the code received via WhatsApp grants access.
+Landing: The user lands directly on the "Record Payment" screen, and the UI shows the new user's session (not Abigail).
+How to use this prompt:
+Set up your Meta Developer account first: You need a Phone Number ID and a Permanent Access Token from the Meta for Developers portal.
+Add your Secrets: Put your token and ID into the Replit "Secrets" (padlock icon) sidebar.
+Run the prompt: Give this to your AI assistant or use it to structure your coding session.

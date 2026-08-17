@@ -1,0 +1,32 @@
+Technical Task: Implement Full Auth & Routing Lifecycle
+Context:
+The application is currently stuck in a "demo mode" with a hardcoded session for a user named 'Abigail'. The core authentication infrastructure is missing, leading to 404 errors on /login and /signup routes and preventing new user onboarding.
+Objective:
+Transition the app from a hardcoded state to a functional, secure, and route-guarded application that passes an automated interface check.
+1. Routing & Infrastructure Fixes
+Resolve 404s: Configure the router (Frontend) and Server (Backend) to recognize and render the /login and /signup paths. Ensure that direct URL entry or page refreshes on these routes do not trigger a 404.
+Route Guarding: Implement logic to check for a valid session.
+If unauthenticated: Redirect any attempt to access the root (/) or dashboard to /login.
+If authenticated: Prevent access to /login or /signup (redirect to the main app).
+2. De-Hardcoding & State Management
+Remove 'Abigail': Locate and delete the hardcoded user object/session currently acting as the default state.
+Initial State: Set the initial application auth state to null or loading until a session check is performed.
+3. Feature Implementation: Signup & Login
+Signup Flow:
+Build a UI at /signup with fields for Name, Email, and Password.
+Implement the backend handler/API call to save new users to the database.
+Upon success, auto-login the user and redirect to the main app.
+Login Flow:
+Build a UI at /login with Email and Password fields.
+Verify credentials against the database.
+On success, initialize the user session.
+4. Session Persistence & Logout
+Persistence: Store the authentication token (JWT) or session cookie in localStorage or cookies. Ensure the app "remembers" the user after a page refresh by validating the token on mount.
+Logout Functionality:
+Add a "Log Out" button to the Global Header or User Profile menu.
+Action: On click, the app must clear the stored token/cookie, reset the global user state to null, and redirect immediately to /login.
+5. Success Criteria for the "Interface Check"
+I can visit /signup and create a brand new account.
+The dashboard reflects the name of the newly created user, not 'Abigail'.
+Refreshing the page while logged in does not kick me out.
+Clicking 'Log Out' successfully returns me to the login screen and prevents me from navigating back to the dashboard via the "Back" button.
