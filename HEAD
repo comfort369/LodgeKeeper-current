@@ -1,0 +1,75 @@
+0000000000000000000000000000000000000000 9ef0b8fb9600a76b2d34c109c237117d4345d07f Replit Agent <agent@replit.com> 1785214211 +0000	commit (initial): Initial commit
+9ef0b8fb9600a76b2d34c109c237117d4345d07f 4d09a72d49333159ef5dc69a9e3be3b78d10620b Replit Agent <agent@replit.com> 1785832765 +0000	commit: Update API routes and regenerate client code
+4d09a72d49333159ef5dc69a9e3be3b78d10620b 2e6452565a20fa881f8b3d5fa2f4cf67817842cd Replit Agent <agent@replit.com> 1785832977 +0000	commit: Update lodgekeeper dashboard and payment logic
+2e6452565a20fa881f8b3d5fa2f4cf67817842cd 74df7561737bb09417f08474a28f5b17e93cdb5b Replit Agent <agent@replit.com> 1785836182 +0000	commit: Published your App
+74df7561737bb09417f08474a28f5b17e93cdb5b 664fc7759f1e7b659bb4691612e22acd57c1cfa3 Replit Agent <agent@replit.com> 1785853325 +0000	commit: Update API schema and regenerate client code for dashboard and payment routes
+664fc7759f1e7b659bb4691612e22acd57c1cfa3 6beac4dad971e7be088f18e267fa82aad652622f Replit Agent <agent@replit.com> 1785853565 +0000	commit: Published your App
+6beac4dad971e7be088f18e267fa82aad652622f 7436cb46584fae3c7a1fae110885bc0f3ce58878 Replit Agent <agent@replit.com> 1785878243 +0000	commit: Refactor authentication logic and update dashboard flows
+7436cb46584fae3c7a1fae110885bc0f3ce58878 0217b922957fd839cfe5cf3993b07afca2092329 Replit Agent <agent@replit.com> 1785878618 +0000	commit: Published your App
+0217b922957fd839cfe5cf3993b07afca2092329 d8bafbf397f4147d1e5cf52277fad95a361f761e Replit Agent <agent@replit.com> 1785880105 +0000	commit: Published your App
+d8bafbf397f4147d1e5cf52277fad95a361f761e 66b9565454eb05dabebec141163ea78fce96c590 Replit Agent <agent@replit.com> 1785911645 +0000	commit: Add WhatsApp Business API technical task documentation
+66b9565454eb05dabebec141163ea78fce96c590 3500e21705a47755d00eb717333b1bf238755a1c Replit Agent <agent@replit.com> 1785943381 +0000	commit: Update Replit configuration settings
+3500e21705a47755d00eb717333b1bf238755a1c 83aa74c9eb606f2c71408c5b856e4c0d84b6396e Replit Agent <agent@replit.com> 1785943563 +0000	commit: Implement WhatsApp integration and update related API schemas
+83aa74c9eb606f2c71408c5b856e4c0d84b6396e e017e2dfe40eeaea9dd6925fd2fbff47405f4653 Replit Agent <agent@replit.com> 1785943766 +0000	commit: Update WhatsApp OTP logic and documentation
+e017e2dfe40eeaea9dd6925fd2fbff47405f4653 83d3034f56041b851f230d699ce20e5f320891a7 Replit Agent <agent@replit.com> 1785943911 +0000	commit: Published your App
+83d3034f56041b851f230d699ce20e5f320891a7 07845402649720f945dfd05e6c53b263ea779af7 Replit Agent <agent@replit.com> 1786036285 +0000	commit: Update WhatsApp integration and clean up Replit configuration
+07845402649720f945dfd05e6c53b263ea779af7 303a32e8b75b2ac48a396c8fccb47bed6cb1d781 Replit Agent <agent@replit.com> 1786095906 +0000	commit: Implement OTP verification flow and update API specifications
+303a32e8b75b2ac48a396c8fccb47bed6cb1d781 039d563266be2999843a257ea6da9e7cc11f9747 Replit Agent <agent@replit.com> 1786096187 +0000	commit: Update whatsapp otp authentication documentation
+039d563266be2999843a257ea6da9e7cc11f9747 f061db86da44aaa469ab117d7201f2f7a47ce083 Replit Agent <agent@replit.com> 1786096499 +0000	commit: Update WhatsApp API integration logic
+f061db86da44aaa469ab117d7201f2f7a47ce083 85748a15aff313cc269590028aa0ad1d51b8af4b Replit Agent <agent@replit.com> 1786097657 +0000	commit: Implement WhatsApp OTP authentication logic in API server and update related schemas
+85748a15aff313cc269590028aa0ad1d51b8af4b 3ef26959ee0f82dcbc629dae156c16634af195e5 Replit Agent <agent@replit.com> 1786097824 +0000	commit: Published your App
+3ef26959ee0f82dcbc629dae156c16634af195e5 f9fe658667c0f21c4ed9e9c645d1b12a25dfdba7 Replit Agent <agent@replit.com> 1786098443 +0000	commit: Implement whatsapp otp authentication flow
+f9fe658667c0f21c4ed9e9c645d1b12a25dfdba7 399e55836c0b556511d2a63fa8586dbae697e02d Replit Agent <agent@replit.com> 1786098557 +0000	commit: Published your App
+399e55836c0b556511d2a63fa8586dbae697e02d 85ffa3769dd2e990622e94fda4659177ed3e8e88 Replit Agent <agent@replit.com> 1786099503 +0000	commit: Published your App
+85ffa3769dd2e990622e94fda4659177ed3e8e88 0506ba311249d4ed5268001df9d4b14ba129cd70 Replit Agent <agent@replit.com> 1786111456 +0000	commit: Update replit config and add whatsapp integration logic
+0506ba311249d4ed5268001df9d4b14ba129cd70 2c7d78c6494fba5648f145a733509496a4d2f734 Replit Agent <agent@replit.com> 1786111969 +0000	commit: Remove configuration setting from replit file
+2c7d78c6494fba5648f145a733509496a4d2f734 2f16f790f21f535afed33be763f41d81053d307d Replit Agent <agent@replit.com> 1786112212 +0000	commit: Update Replit configuration
+2f16f790f21f535afed33be763f41d81053d307d e5fe3e5bcc2fb76f72f52b0626c4144cd1f115fe Replit Agent <agent@replit.com> 1786112997 +0000	commit: Published your App
+e5fe3e5bcc2fb76f72f52b0626c4144cd1f115fe 0fc0a3c7cac4702b3e5420661a112f28fe40bbfd Replit Agent <agent@replit.com> 1786114958 +0000	commit: Implement WhatsApp integration and refactor authentication flow
+0fc0a3c7cac4702b3e5420661a112f28fe40bbfd 4d18b569f43bc1ff3bdb7b853f25a26c37c4b297 Replit Agent <agent@replit.com> 1786115483 +0000	commit: Update API definitions and regenerate client code for WhatsApp webhooks
+4d18b569f43bc1ff3bdb7b853f25a26c37c4b297 a4349a34a1d7626203a5d4ac60fd5d670e317b35 Replit Agent <agent@replit.com> 1786118992 +0000	commit: Configure WhatsApp webhook and update memory documentation
+a4349a34a1d7626203a5d4ac60fd5d670e317b35 2372c66dd5e3445a21b0ee38d1bd1df8806e2cf2 Replit Agent <agent@replit.com> 1786120468 +0000	commit: Update WhatsApp route handling logic
+2372c66dd5e3445a21b0ee38d1bd1df8806e2cf2 c8009a426a019462b3eca93f7dd060c530ab6cfe Replit Agent <agent@replit.com> 1786120615 +0000	commit: Published your App
+c8009a426a019462b3eca93f7dd060c530ab6cfe b7f48454fc33235a8d7129893a2f23a34e586f3a Replit Agent <agent@replit.com> 1786353617 +0000	commit: Update WhatsApp API route logic
+b7f48454fc33235a8d7129893a2f23a34e586f3a 7a0d2bab65aa26e73785fef7b89d5d8f76c37b2b comfort4 <63309929-comfort4@users.noreply.replit.com> 1786355675 +0000	commit: Add POST handler at /webhook alias to match GET; store WHATSAPP_APP_SECRET for HMAC signature verification on inbound WhatsApp events
+7a0d2bab65aa26e73785fef7b89d5d8f76c37b2b b12cfef17ff31053f502fb8ca9badceed096014a Replit Agent <agent@replit.com> 1786355790 +0000	commit: Published your App
+b12cfef17ff31053f502fb8ca9badceed096014a 25430ffec5e18869976ec3ddc4f81d086662a915 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786356991 +0000	commit: Show magic links in dev console for local testing without real WhatsApp
+25430ffec5e18869976ec3ddc4f81d086662a915 db71f0d9740936ff888beeef319ba58803855e0f Replit Agent <agent@replit.com> 1786357087 +0000	commit: Published your App
+db71f0d9740936ff888beeef319ba58803855e0f fb6106a73005d55842669f880448c5d5654fc646 Replit Agent <agent@replit.com> 1786357792 +0000	commit: Update api-server entry point
+fb6106a73005d55842669f880448c5d5654fc646 9b4c06bf703060e3d6939b1dda8aaafee1fc7e13 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786357816 +0000	commit: Add integration tests for WhatsApp magic-link auth flow
+9b4c06bf703060e3d6939b1dda8aaafee1fc7e13 9439fcd5faba1884a5d785a2fa7b172f617ef16b Replit Agent <agent@replit.com> 1786357913 +0000	commit: Published your App
+9439fcd5faba1884a5d785a2fa7b172f617ef16b 7baed52db3e990f6c4d469cf318015c3f51b8073 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786358125 +0000	commit: Add POST /api/dev/magic-links endpoint and in-banner phone input to generate dev login links without simulating a webhook
+7baed52db3e990f6c4d469cf318015c3f51b8073 33dbf4552857bde64f11d72c8e0133c6571c2be8 Replit Agent <agent@replit.com> 1786358250 +0000	commit: Published your App
+33dbf4552857bde64f11d72c8e0133c6571c2be8 aba954a129c8903e23cfb3c016461142634b8306 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786358267 +0000	commit: Add magic link one-time use and expiry tests
+aba954a129c8903e23cfb3c016461142634b8306 d19ae815c61c6952264b066c4bcec89775dd9274 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786360654 +0000	commit: Prevent stale session: return 401 from API, redirect frontend to /login?expired=1 with 'Your session has expired' message, add session middleware tests
+d19ae815c61c6952264b066c4bcec89775dd9274 57d095f3eaa9dc8f60d091071603fecedb304a67 Replit Agent <agent@replit.com> 1786361068 +0000	commit: Published your App
+57d095f3eaa9dc8f60d091071603fecedb304a67 8bc06f220f9424f41d840d4f842272fd13617bda comfort4 <63309929-comfort4@users.noreply.replit.com> 1786361416 +0000	commit: Make magic-link verification resilient to DB failures with atomic transaction and failure tests
+8bc06f220f9424f41d840d4f842272fd13617bda c62e14a4f137c138a628de2764e90f96b2a5592c Replit Agent <agent@replit.com> 1786361556 +0000	commit: Published your App
+c62e14a4f137c138a628de2764e90f96b2a5592c bfce1b8aa30d80b7c3f281af5679a126b2044310 Replit Agent <agent@replit.com> 1786363771 +0000	commit: Add line to whatsapp route handler
+bfce1b8aa30d80b7c3f281af5679a126b2044310 170172bb2747a2986800bcfaabaf00ac07394fe5 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786363818 +0000	commit: Show friendly error card when magic link is expired or already used
+170172bb2747a2986800bcfaabaf00ac07394fe5 9c548ca50c05868410ae07b33acaa71ef39979d8 Replit Agent <agent@replit.com> 1786363985 +0000	commit: Published your App
+9c548ca50c05868410ae07b33acaa71ef39979d8 0fcee92bbe157c0dfb23955398647027ba4e80e8 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786363988 +0000	commit: Validate E.164 phone format (stricter /^+[1-9]\d{6,14}$/) in issueMagicLink and dev POST endpoint
+0fcee92bbe157c0dfb23955398647027ba4e80e8 484ebc99a8d9f99714659830bf1a50f6b567eb55 Replit Agent <agent@replit.com> 1786447196 +0000	commit: Regenerate API client and update dashboard and authentication routes
+484ebc99a8d9f99714659830bf1a50f6b567eb55 65c4c6b1124369c64eec7ec6be759271bc43433d comfort4 <63309929-comfort4@users.noreply.replit.com> 1786447202 +0000	commit: Atomic per-user rate limiting for magic link issuance
+65c4c6b1124369c64eec7ec6be759271bc43433d 5a33a09c79e6779ce1edabd898ea12394fa269b1 Replit Agent <agent@replit.com> 1786447305 +0000	commit: Published your App
+5a33a09c79e6779ce1edabd898ea12394fa269b1 a1719d56d6524b9208acdb0bedd409415f30b862 Replit Agent <agent@replit.com> 1786456822 +0000	commit: Update auth page and attach QA test results
+a1719d56d6524b9208acdb0bedd409415f30b862 aa885a96f796bf7777f39361013d8c7bfdefa62c comfort4 <63309929-comfort4@users.noreply.replit.com> 1786457064 +0000	commit: Add periodic background cleanup job for expired/consumed magic-link tokens
+aa885a96f796bf7777f39361013d8c7bfdefa62c 74a86877fe921964ea85f29a6575d60c048267b6 Replit Agent <agent@replit.com> 1786457582 +0000	commit: Implement qa-demo feature with tests and documentation report
+74a86877fe921964ea85f29a6575d60c048267b6 1330b9a5c887b034f03155fb775fa17b236a2efb Replit Agent <agent@replit.com> 1786527121 +0000	commit: Update authentication logic and add investigation notes on QA issue.
+1330b9a5c887b034f03155fb775fa17b236a2efb 869b693443d2c3c1382af8e13ddbac2af76058a2 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786527299 +0000
+869b693443d2c3c1382af8e13ddbac2af76058a2 a8f43c3dcc10c2fd27a182b049a15e79f9111212 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786527487 +0000
+a8f43c3dcc10c2fd27a182b049a15e79f9111212 3be6887e97fd325e8ab0dcd9f5d87d3bbd21cb79 Replit Agent <agent@replit.com> 1786527606 +0000	commit: Published your App
+3be6887e97fd325e8ab0dcd9f5d87d3bbd21cb79 aa81f6f7a89efc43ab360c6a454ef02baf40b940 Replit Agent <agent@replit.com> 1786549734 +0000	commit: Add QA authentication verification notes
+aa81f6f7a89efc43ab360c6a454ef02baf40b940 3007009fc80e1b1e539ab0ace6603cfee10d2b72 Replit Agent <agent@replit.com> 1786552293 +0000	commit: Implement and document QA credential support for the API server
+3007009fc80e1b1e539ab0ace6603cfee10d2b72 e72b835bee977b85a4b43644e01b6b9297c5661c comfort4 <63309929-comfort4@users.noreply.replit.com> 1786608970 +0000
+e72b835bee977b85a4b43644e01b6b9297c5661c b8d3ac5d586a764174e4557a521707e1ae945fff Replit Agent <agent@replit.com> 1786609387 +0000
+b8d3ac5d586a764174e4557a521707e1ae945fff c443e43e58445eb5ba0261bb3a52f415f5277cf7 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786609432 +0000
+c443e43e58445eb5ba0261bb3a52f415f5277cf7 2030088a0a29e5dec4bf36cad261875fdc23a730 Replit Agent <agent@replit.com> 1786609932 +0000
+2030088a0a29e5dec4bf36cad261875fdc23a730 b368ab7d1a5a3e7fefb260d79f9b2f2580ed9e81 Replit Agent <agent@replit.com> 1786610035 +0000
+b368ab7d1a5a3e7fefb260d79f9b2f2580ed9e81 0147a0021821f52ae0b81a5f990ca37c0f7df21e Replit Agent <agent@replit.com> 1786610805 +0000
+0147a0021821f52ae0b81a5f990ca37c0f7df21e d453f647155a0c8e0c82f6f75a473eba46051263 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786610837 +0000
+d453f647155a0c8e0c82f6f75a473eba46051263 b8bf7aa50065038bcd7b5b4848ab08a8adc92d15 Replit Agent <agent@replit.com> 1786610969 +0000
+b8bf7aa50065038bcd7b5b4848ab08a8adc92d15 ed64417ef18cb08b47ae93ada552c83896a915a3 Replit Agent <agent@replit.com> 1786611425 +0000
+ed64417ef18cb08b47ae93ada552c83896a915a3 555e4cc426c02c079f933308a37fedbd586e5fb9 comfort4 <63309929-comfort4@users.noreply.replit.com> 1786611766 +0000
+555e4cc426c02c079f933308a37fedbd586e5fb9 5b1b081369893ee14163057b8c18daf3138bb909 Replit Agent <agent@replit.com> 1786612731 +0000
+5b1b081369893ee14163057b8c18daf3138bb909 8b44e1cde35658dab928c6e3d9a89b4939c34338 Replit Agent <agent@replit.com> 1786612864 +0000
